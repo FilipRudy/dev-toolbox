@@ -1,6 +1,7 @@
 FROM debian:bookworm-slim
 
 ARG ISTIO_VERSION=1.26.1
+ARG MODULECTL_VERSION=3.5.0
 
 COPY ./scripts/* /usr/bin/
 
@@ -92,7 +93,7 @@ RUN curl -sL "https://raw.githubusercontent.com/kyma-project/cli/refs/heads/main
 # https://github.com/kyma-project/modulectl?tab=readme-ov-file#installation
 RUN OS="$(uname | tr '[:upper:]' '[:lower:]')" && \
     ARCH="$(uname -m | sed -e 's/x86_64//' -e 's/amd64//' -e 's/arm64/-arm/' -e 's/aarch64/-arm/')" && \
-    curl -L "https://github.com/kyma-project/modulectl/releases/latest/download/modulectl-${OS}${ARCH}" -o /usr/local/bin/modulectl && \
+    curl -L "https://github.com/kyma-project/modulectl/releases/download/${MODULECTL_VERSION}/modulectl-${OS}${ARCH}" -o /usr/local/bin/modulectl && \
     chmod +x /usr/local/bin/modulectl && \
     modulectl version
 
